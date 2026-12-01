@@ -32,6 +32,80 @@ export class AuthAccessTokenSchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
+export class AuthorSchema extends BaseModel {
+  static $columns = ['createdAt', 'firstname', 'id', 'lastname', 'updatedAt'] as const
+  $columns = AuthorSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare firstname: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare lastname: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class BookSchema extends BaseModel {
+  static $columns = ['authorId', 'createdAt', 'editorName', 'genreId', 'id', 'numberOfPages', 'releaseYear', 'summary', 'title', 'updatedAt', 'userId'] as const
+  $columns = BookSchema.$columns
+  @column()
+  declare authorId: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare editorName: string
+  @column()
+  declare genreId: number
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare numberOfPages: number
+  @column()
+  declare releaseYear: number
+  @column()
+  declare summary: string
+  @column()
+  declare title: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
+}
+
+export class GenreSchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'name', 'updatedAt'] as const
+  $columns = GenreSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare name: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class RatingSchema extends BaseModel {
+  static $columns = ['bookId', 'comment', 'createdAt', 'id', 'rating', 'updatedAt', 'userId'] as const
+  $columns = RatingSchema.$columns
+  @column()
+  declare bookId: number
+  @column()
+  declare comment: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare rating: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
+}
+
 export class UserSchema extends BaseModel {
   static $columns = ['createdAt', 'email', 'fullName', 'id', 'password', 'updatedAt'] as const
   $columns = UserSchema.$columns
