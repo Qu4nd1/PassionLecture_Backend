@@ -7,4 +7,8 @@ export const controllers = {
   AccessTokens: () => import('#controllers/access_tokens_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
   Profile: () => import('#controllers/profile_controller'),
+  Authors: () => import('#controllers/authors_controller'),
+  Genres: () => import('#controllers/genres_controller'),
+  Books: () => import('#controllers/books_controller'),
+  Ratings: () => import('#controllers/ratings_controller'),
 }
