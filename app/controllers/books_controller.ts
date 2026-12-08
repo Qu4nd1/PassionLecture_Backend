@@ -1,10 +1,14 @@
+import Book from '#models/book'
 import type { HttpContext } from '@adonisjs/core/http'
 
 export default class BooksController {
   /**
    * Display a list of resource
    */
-  async index({}: HttpContext) {}
+  async index({ response }: HttpContext) {
+    const books = await Book.query().preload('author').preload('genre').orderBy('title')
+    return response.ok(books)
+  }
 
   /**
    * Handle form submission for the create action
@@ -14,7 +18,14 @@ export default class BooksController {
   /**
    * Show individual record
    */
-  async show({ params }: HttpContext) {}
+  async show({ params, response }: HttpContext) {
+    const book = await Book.query()
+      .preload('author')
+      .preload('genre')
+      .where('id', params.id)
+      .firstOrFail()
+    return response.ok(book)
+  }
 
   /**
    * Handle form submission for the edit action
