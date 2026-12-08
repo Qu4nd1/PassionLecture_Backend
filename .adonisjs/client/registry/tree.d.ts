@@ -18,4 +18,32 @@ export interface ApiDefinition {
       destroy: typeof routes['profile.access_tokens.destroy']
     }
   }
+  books: {
+    index: typeof routes['books.index']
+    store: typeof routes['books.store']
+    show: typeof routes['books.show']
+    update: typeof routes['books.update']
+    destroy: typeof routes['books.destroy']
+  }
+  authors: {
+    index: typeof routes['authors.index']
+    store: typeof routes['authors.store']
+    show: typeof routes['authors.show']
+    update: typeof routes['authors.update']
+    destroy: typeof routes['authors.destroy']
+  }
+  genres: {
+    index: typeof routes['genres.index']
+    store: typeof routes['genres.store']
+    show: typeof routes['genres.show']
+    update: typeof routes['genres.update']
+    destroy: typeof routes['genres.destroy']
+  }
+  ratings: {
+    index: typeof routes['ratings.index']
+    store: typeof routes['ratings.store']
+    show: typeof routes['ratings.show']
+    update: typeof routes['ratings.update']
+    destroy: typeof routes['ratings.destroy']
+  }
 }
