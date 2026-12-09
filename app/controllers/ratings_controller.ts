@@ -1,6 +1,6 @@
 import Book from '#models/book'
 import Rating from '#models/rating'
-import { createRatingValidator } from '#validators/rating'
+import { createRatingValidator, updateRatingValidator } from '#validators/rating'
 import type { HttpContext } from '@adonisjs/core/http'
 
 export default class RatingsController {
@@ -42,15 +42,32 @@ export default class RatingsController {
   /**
    * Show individual record
    */
-  async show({ params }: HttpContext) {}
+  async show({ params, response }: HttpContext) {
+    const rating = await Rating.findOrFail(params.id)
+    return response.ok(rating)
+  }
 
   /**
    * Handle form submission for the edit action
    */
-  async update({ params, request }: HttpContext) {}
+  async update({ params, response, request }: HttpContext) {
+    const ratingRecord = await Rating.findOrFail(params.id)
+    const payload = await request.validateUsing(updateRatingValidator)
+    const { rating, ...other } = payload
+    ratingRecord.merge(other)
+    if (rating !== undefined) {
+      ratingRecord.rating = rating.toString()
+    }
+    await ratingRecord.save()
+    return response.ok(ratingRecord)
+  }
 
   /**
    * Delete record
    */
-  async destroy({ params }: HttpContext) {}
+  async destroy({ params, response }: HttpContext) {
+    const rating = await Rating.findOrFail(params.id)
+    await rating.delete()
+    return response.noContent()
+  }
 }
