@@ -5,10 +5,10 @@ info:
 
 http:
   method: GET
-  url: "{{path}}/books/:id"
+  url: '{{path}}/books/:id'
   params:
     - name: id
-      value: ""
+      value: '4'
       type: path
   auth: inherit
 

@@ -1,0 +1,22 @@
+info:
+  name: Delete a Book
+  type: http
+  seq: 1
+
+http:
+  method: DELETE
+  url: '{{path}}/books/:id'
+  params:
+    - name: id
+      value: '4'
+      type: path
+  auth:
+    type: bearer
+    token: oat_MQ.M3czeHRIQXAweFpPNTNkS2VCV2VWcWhqRkw2WFlVeEpTVnBLN3o5dzI1NTE5MTY4OA
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
