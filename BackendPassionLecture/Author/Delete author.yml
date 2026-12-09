@@ -1,0 +1,25 @@
+info:
+  name: Delete author
+  type: http
+  seq: 1
+
+http:
+  method: DELETE
+  url: '{{path}}/authors/:id'
+  params:
+    - name: id
+      value: '11'
+      type: path
+  body:
+    type: json
+    data: ''
+  auth:
+    type: bearer
+    token: oat_Mg.SnpLX3ZIZzlsZFNzX2F6YWRGQkoxQ0RpZUlXanVmVlNDSWRaZ2ZELTM1ODk4OTU2MDc
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

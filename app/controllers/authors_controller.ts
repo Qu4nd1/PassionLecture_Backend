@@ -44,6 +44,17 @@ export default class AuthorsController {
    */
   async destroy({ params, response }: HttpContext) {
     const author = await Author.findOrFail(params.id)
+    const book = await author.related('books').query().first()
+    if (book) {
+      return response.conflict({
+        errors: [
+          {
+            message:
+              'Cannot delete this author because books are still linked to it. Delete or reassign these books first.',
+          },
+        ],
+      })
+    }
     await author.delete()
     return response.noContent()
   }

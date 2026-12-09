@@ -142,13 +142,13 @@ export interface Registry {
     methods: ["POST"]
     pattern: '/api/v1/authors'
     types: {
-      body: {}
+      body: ExtractBody<InferInput<(typeof import('#validators/author').createAuthorValidator)>>
       paramsTuple: []
       params: {}
-      query: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/author').createAuthorValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/authors_controller').default['store']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/authors_controller').default['store']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/authors_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/authors_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/authors_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'authors.show': {
@@ -168,13 +168,13 @@ export interface Registry {
     methods: ["PUT","PATCH"]
     pattern: '/api/v1/authors/:id'
     types: {
-      body: {}
+      body: ExtractBody<InferInput<(typeof import('#validators/author').updateAuthorValidator)>>
       paramsTuple: [ParamValue]
       params: { id: ParamValue }
-      query: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/author').updateAuthorValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/authors_controller').default['update']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/authors_controller').default['update']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/authors_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/authors_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/authors_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'authors.destroy': {
