@@ -1,0 +1,29 @@
+info:
+  name: Post New Rating
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: '{{path}}/books/:book_id/ratings'
+  params:
+    - name: book_id
+      value: '12'
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "rating": 3.5,
+        "comment": "test"
+      }
+  auth:
+    type: bearer
+    token: oat_MQ.ajJWLVduRTBhN1JlXzVjZzRwbFVMVXV1RDlhNXpBUUM4czhDbGhmLTMyNjI3MzQ5NjU
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

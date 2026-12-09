@@ -8,7 +8,7 @@ http:
   url: '{{path}}/books/:id'
   params:
     - name: id
-      value: '4'
+      value: '12'
       type: path
   auth: inherit
 

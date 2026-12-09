@@ -122,17 +122,17 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"genres"],[1,"id"]],
     types: placeholder as Registry['genres.destroy']['types'],
   },
-  'ratings.index': {
+  'books.ratings.index': {
     methods: ["GET","HEAD"],
-    pattern: '/api/v1/ratings',
-    tokens: [[0,"api"],[0,"v1"],[0,"ratings"]],
-    types: placeholder as Registry['ratings.index']['types'],
+    pattern: '/api/v1/books/:book_id/ratings',
+    tokens: [[0,"api"],[0,"v1"],[0,"books"],[1,"book_id"],[0,"ratings"]],
+    types: placeholder as Registry['books.ratings.index']['types'],
   },
-  'ratings.store': {
+  'books.ratings.store': {
     methods: ["POST"],
-    pattern: '/api/v1/ratings',
-    tokens: [[0,"api"],[0,"v1"],[0,"ratings"]],
-    types: placeholder as Registry['ratings.store']['types'],
+    pattern: '/api/v1/books/:book_id/ratings',
+    tokens: [[0,"api"],[0,"v1"],[0,"books"],[1,"book_id"],[0,"ratings"]],
+    types: placeholder as Registry['books.ratings.store']['types'],
   },
   'ratings.show': {
     methods: ["GET","HEAD"],

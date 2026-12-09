@@ -207,13 +207,13 @@ export interface Registry {
     methods: ["POST"]
     pattern: '/api/v1/genres'
     types: {
-      body: {}
+      body: ExtractBody<InferInput<(typeof import('#validators/genre').createGenreValidator)>>
       paramsTuple: []
       params: {}
-      query: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/genre').createGenreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/genres_controller').default['store']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/genres_controller').default['store']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/genres_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/genres_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/genres_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'genres.show': {
@@ -233,13 +233,13 @@ export interface Registry {
     methods: ["PUT","PATCH"]
     pattern: '/api/v1/genres/:id'
     types: {
-      body: {}
+      body: ExtractBody<InferInput<(typeof import('#validators/genre').updateGenreValidator)>>
       paramsTuple: [ParamValue]
       params: { id: ParamValue }
-      query: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/genre').updateGenreValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/genres_controller').default['update']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/genres_controller').default['update']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/genres_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/genres_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/genres_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'genres.destroy': {
@@ -255,30 +255,30 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/genres_controller').default['destroy']>>>
     }
   }
-  'ratings.index': {
+  'books.ratings.index': {
     methods: ["GET","HEAD"]
-    pattern: '/api/v1/ratings'
+    pattern: '/api/v1/books/:book_id/ratings'
     types: {
       body: {}
-      paramsTuple: []
-      params: {}
+      paramsTuple: [ParamValue]
+      params: { book_id: ParamValue }
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/ratings_controller').default['index']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/ratings_controller').default['index']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/ratings_controller').default['index']>>>
     }
   }
-  'ratings.store': {
+  'books.ratings.store': {
     methods: ["POST"]
-    pattern: '/api/v1/ratings'
+    pattern: '/api/v1/books/:book_id/ratings'
     types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
+      body: ExtractBody<InferInput<(typeof import('#validators/rating').createRatingValidator)>>
+      paramsTuple: [ParamValue]
+      params: { book_id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/rating').createRatingValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/ratings_controller').default['store']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/ratings_controller').default['store']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/ratings_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/ratings_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/ratings_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'ratings.show': {

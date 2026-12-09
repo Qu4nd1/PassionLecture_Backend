@@ -24,6 +24,10 @@ export interface ApiDefinition {
     show: typeof routes['books.show']
     update: typeof routes['books.update']
     destroy: typeof routes['books.destroy']
+    ratings: {
+      index: typeof routes['books.ratings.index']
+      store: typeof routes['books.ratings.store']
+    }
   }
   authors: {
     index: typeof routes['authors.index']
@@ -40,8 +44,6 @@ export interface ApiDefinition {
     destroy: typeof routes['genres.destroy']
   }
   ratings: {
-    index: typeof routes['ratings.index']
-    store: typeof routes['ratings.store']
     show: typeof routes['ratings.show']
     update: typeof routes['ratings.update']
     destroy: typeof routes['ratings.destroy']

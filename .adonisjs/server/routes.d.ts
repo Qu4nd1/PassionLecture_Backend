@@ -23,8 +23,8 @@ export type ScannedRoutes = {
     'genres.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'genres.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'genres.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
-    'ratings.index': { paramsTuple?: []; params?: {} }
-    'ratings.store': { paramsTuple?: []; params?: {} }
+    'books.ratings.index': { paramsTuple: [ParamValue]; params: {'book_id': ParamValue} }
+    'books.ratings.store': { paramsTuple: [ParamValue]; params: {'book_id': ParamValue} }
     'ratings.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'ratings.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'ratings.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -37,7 +37,7 @@ export type ScannedRoutes = {
     'authors.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'genres.index': { paramsTuple?: []; params?: {} }
     'genres.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
-    'ratings.index': { paramsTuple?: []; params?: {} }
+    'books.ratings.index': { paramsTuple: [ParamValue]; params: {'book_id': ParamValue} }
     'ratings.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   HEAD: {
@@ -48,7 +48,7 @@ export type ScannedRoutes = {
     'authors.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'genres.index': { paramsTuple?: []; params?: {} }
     'genres.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
-    'ratings.index': { paramsTuple?: []; params?: {} }
+    'books.ratings.index': { paramsTuple: [ParamValue]; params: {'book_id': ParamValue} }
     'ratings.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   POST: {
@@ -58,7 +58,7 @@ export type ScannedRoutes = {
     'books.store': { paramsTuple?: []; params?: {} }
     'authors.store': { paramsTuple?: []; params?: {} }
     'genres.store': { paramsTuple?: []; params?: {} }
-    'ratings.store': { paramsTuple?: []; params?: {} }
+    'books.ratings.store': { paramsTuple: [ParamValue]; params: {'book_id': ParamValue} }
   }
   PUT: {
     'books.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

@@ -16,7 +16,7 @@ export default class BooksController {
    */
   async store({ request, response, auth }: HttpContext) {
     const payload = await request.validateUsing(createBookValidator)
-    const completePayload = { ...payload, user_id: auth.user!.id }
+    const completePayload = { ...payload, userId: auth.user!.id }
     const book = await Book.create(completePayload)
     return response.created(book)
   }

@@ -24,7 +24,7 @@ export default class extends BaseSeeder {
       {
         userId: 3,
         bookTitle: 'The Passionate Lecture',
-        rating: 4,
+        rating: 4.5,
         comment: 'Good read, though a few chapters repeat the same ideas.',
       },
       {

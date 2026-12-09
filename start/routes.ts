@@ -49,11 +49,17 @@ router
       .resource('genres', controllers.Genres)
       .use(['store', 'update', 'destroy'], middleware.auth())
       .apiOnly()
-    // Routes pour le CRUD /ratings
+    // Ratings de 1 livre: create & list
+    router
+      .resource('books.ratings', controllers.Ratings)
+      .only(['index', 'store'])
+      .use(['store'], middleware.auth())
+
+    // 1 rating: show, update, delete
     router
       .resource('ratings', controllers.Ratings)
-      .use(['store', 'update', 'destroy'], middleware.auth())
-      .apiOnly()
+      .only(['show', 'update', 'destroy'])
+      .use(['update', 'destroy'], middleware.auth())
   })
   .prefix('/api/v1')
 

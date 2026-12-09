@@ -22,7 +22,7 @@ export default class extends BaseSchema {
         .inTable('books')
         .onDelete('CASCADE')
 
-      table.integer('rating').unsigned().notNullable()
+      table.decimal('rating', 2, 1).unsigned().notNullable()
       table.text('comment').nullable()
 
       // User peut mettre un rating sur un livre seulement 1 fois

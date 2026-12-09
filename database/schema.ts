@@ -99,7 +99,7 @@ export class RatingSchema extends BaseModel {
   @column({ isPrimary: true })
   declare id: number
   @column()
-  declare rating: number
+  declare rating: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
   @column()
