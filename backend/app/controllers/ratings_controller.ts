@@ -10,7 +10,11 @@ export default class RatingsController {
    */
   async index({ params, response }: HttpContext) {
     const book = await Book.findOrFail(params.book_id)
-    const ratings = await book.related('ratings').query()
+    const ratings = await book
+      .related('ratings')
+      .query()
+      .preload('user')
+      .orderBy('createdAt', 'desc')
     return response.ok(ratings)
   }
 
