@@ -60,6 +60,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/access_tokens_controller').default['destroy']>>>
     }
   }
+  'books.latest': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/books/latest'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/books_controller').default['latest']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/books_controller').default['latest']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/books_controller').default['latest']>>>
+    }
+  }
   'books.index': {
     methods: ["GET","HEAD"]
     pattern: '/api/v1/books'

@@ -8,6 +8,7 @@ export type ScannedRoutes = {
     'auth.access_tokens.store': { paramsTuple?: []; params?: {} }
     'profile.profile.show': { paramsTuple?: []; params?: {} }
     'profile.access_tokens.destroy': { paramsTuple?: []; params?: {} }
+    'books.latest': { paramsTuple?: []; params?: {} }
     'books.index': { paramsTuple?: []; params?: {} }
     'books.store': { paramsTuple?: []; params?: {} }
     'books.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -31,6 +32,7 @@ export type ScannedRoutes = {
   }
   GET: {
     'profile.profile.show': { paramsTuple?: []; params?: {} }
+    'books.latest': { paramsTuple?: []; params?: {} }
     'books.index': { paramsTuple?: []; params?: {} }
     'books.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'authors.index': { paramsTuple?: []; params?: {} }
@@ -42,6 +44,7 @@ export type ScannedRoutes = {
   }
   HEAD: {
     'profile.profile.show': { paramsTuple?: []; params?: {} }
+    'books.latest': { paramsTuple?: []; params?: {} }
     'books.index': { paramsTuple?: []; params?: {} }
     'books.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'authors.index': { paramsTuple?: []; params?: {} }

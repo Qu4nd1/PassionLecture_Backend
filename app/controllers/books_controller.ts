@@ -16,7 +16,17 @@ export default class BooksController {
     const books = await query
     return response.ok(books)
   }
-
+  /**
+   *
+   */
+  async latest({ response }: HttpContext) {
+    const books = await Book.query()
+      .preload('author')
+      .preload('genre')
+      .orderBy('createdAt', 'desc')
+      .limit(5)
+    return response.ok(books)
+  }
   /**
    * Handle form submission for the create action
    */

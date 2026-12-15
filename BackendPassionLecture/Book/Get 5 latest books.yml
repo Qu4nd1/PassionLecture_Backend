@@ -1,0 +1,15 @@
+info:
+  name: Get 5 latest books
+  type: http
+
+http:
+  method: GET
+  url: "{{path}}/books/latest"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

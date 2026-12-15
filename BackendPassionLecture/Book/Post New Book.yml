@@ -1,11 +1,26 @@
 info:
   name: Post New Book
   type: http
+  seq: 1
 
 http:
   method: POST
   url: '{{path}}/books'
-  auth: inherit
+  body:
+    type: json
+    data: |-
+      {
+          "title": "test",
+          "numberOfPages": 404,
+          "summary": "test",
+          "editorName": "root",
+          "releaseYear": 404,
+          "genreId": 1,
+          "authorId": 1
+      }
+  auth:
+    type: bearer
+    token: oat_Mw.ZThobkNHNllFa0ZSdU9LOUozM1paeHVYQ0xFMU9GQVAwNmRjU3dRcDIzNjg3NDgxODM
 
 settings:
   encodeUrl: true

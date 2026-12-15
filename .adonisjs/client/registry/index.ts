@@ -32,6 +32,12 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"account"],[0,"logout"]],
     types: placeholder as Registry['profile.access_tokens.destroy']['types'],
   },
+  'books.latest': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/books/latest',
+    tokens: [[0,"api"],[0,"v1"],[0,"books"],[0,"latest"]],
+    types: placeholder as Registry['books.latest']['types'],
+  },
   'books.index': {
     methods: ["GET","HEAD"],
     pattern: '/api/v1/books',

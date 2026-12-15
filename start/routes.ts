@@ -34,6 +34,8 @@ router
       .as('profile')
       .use(middleware.auth())
 
+    // Route pour les 5 derniers livres
+    router.get('books/latest', [controllers.Books, 'latest'])
     // Routes pour le CRUD /books
     router
       .resource('books', controllers.Books)

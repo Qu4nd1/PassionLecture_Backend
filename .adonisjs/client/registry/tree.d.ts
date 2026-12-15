@@ -19,6 +19,7 @@ export interface ApiDefinition {
     }
   }
   books: {
+    latest: typeof routes['books.latest']
     index: typeof routes['books.index']
     store: typeof routes['books.store']
     show: typeof routes['books.show']
