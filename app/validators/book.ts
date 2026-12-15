@@ -10,20 +10,20 @@ const authorId = () => vine.number().exists({ table: 'authors', column: 'id' })
 
 export const createBookValidator = vine.create({
   title: title(),
-  number_of_pages: numberOfPages(),
+  numberOfPages: numberOfPages(),
   summary: summary(),
-  editor_name: editorName(),
-  release_year: releaseYear(),
-  genre_id: genreId(),
-  author_id: authorId(),
+  editorName: editorName(),
+  releaseYear: releaseYear(),
+  genreId: genreId(),
+  authorId: authorId(),
 })
 
 export const updateBookValidator = vine.create({
   title: title().optional(),
-  number_of_pages: numberOfPages().optional(),
+  numberOfPages: numberOfPages().optional(),
   summary: summary().optional(),
-  editor_name: editorName().optional(),
-  release_year: releaseYear().optional(),
-  genre_id: genreId().optional(),
-  author_id: authorId().optional(),
+  editorName: editorName().optional(),
+  releaseYear: releaseYear().optional(),
+  genreId: genreId().optional(),
+  authorId: authorId().optional(),
 })

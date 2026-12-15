@@ -12,6 +12,9 @@
 |
 */
 
+import type Book from '#models/book'
+import type Rating from '#models/rating'
+import type User from '#models/user'
 import { Bouncer } from '@adonisjs/bouncer'
 
 /**
@@ -20,4 +23,18 @@ import { Bouncer } from '@adonisjs/bouncer'
  */
 export const editUser = Bouncer.ability(() => {
   return true
+})
+
+/**
+ * Edit a book only if the correct user or admin
+ */
+export const editBook = Bouncer.ability((user: User, book: Book) => {
+  return user.id === book.userId || user.isAdmin
+})
+
+/**
+ * Edit a rating only if the correct user or admin
+ */
+export const editRating = Bouncer.ability((user: User, rating: Rating) => {
+  return user.id === rating.userId || user.isAdmin
 })

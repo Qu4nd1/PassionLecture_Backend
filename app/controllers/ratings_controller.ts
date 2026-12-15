@@ -1,3 +1,4 @@
+import { editRating } from '#abilities/main'
 import Book from '#models/book'
 import Rating from '#models/rating'
 import { createRatingValidator, updateRatingValidator } from '#validators/rating'
@@ -50,8 +51,9 @@ export default class RatingsController {
   /**
    * Handle form submission for the edit action
    */
-  async update({ params, response, request }: HttpContext) {
+  async update({ params, bouncer, response, request }: HttpContext) {
     const ratingRecord = await Rating.findOrFail(params.id)
+    await bouncer.authorize(editRating, ratingRecord)
     const payload = await request.validateUsing(updateRatingValidator)
     const { rating, ...other } = payload
     ratingRecord.merge(other)
@@ -65,8 +67,9 @@ export default class RatingsController {
   /**
    * Delete record
    */
-  async destroy({ params, response }: HttpContext) {
+  async destroy({ params, bouncer, response }: HttpContext) {
     const rating = await Rating.findOrFail(params.id)
+    await bouncer.authorize(editRating, rating)
     await rating.delete()
     return response.noContent()
   }

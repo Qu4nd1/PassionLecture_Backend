@@ -1,3 +1,4 @@
+import { editBook } from '#abilities/main'
 import Book from '#models/book'
 import { createBookValidator, updateBookValidator } from '#validators/book'
 import type { HttpContext } from '@adonisjs/core/http'
@@ -36,9 +37,11 @@ export default class BooksController {
   /**
    * Handle form submission for the edit action
    */
-  async update({ params, request, response }: HttpContext) {
+  async update({ params, request, bouncer, response }: HttpContext) {
     const book = await Book.findOrFail(params.id)
+    await bouncer.authorize(editBook, book)
     const payload = await request.validateUsing(updateBookValidator)
+    console.log(payload)
     book.merge(payload)
     await book.save()
     return response.ok(book)
@@ -47,8 +50,9 @@ export default class BooksController {
   /**
    * Delete record
    */
-  async destroy({ params, response }: HttpContext) {
+  async destroy({ params, bouncer, response }: HttpContext) {
     const book = await Book.findOrFail(params.id)
+    await bouncer.authorize(editBook, book)
     await book.delete()
     return response.noContent()
   }

@@ -8,9 +8,17 @@ http:
   url: '{{path}}/books/:id'
   params:
     - name: id
-      value: ''
+      value: '1'
       type: path
-  auth: inherit
+  body:
+    type: json
+    data: |-
+      {
+        "releaseYear": 2005
+      }
+  auth:
+    type: bearer
+    token: oat_Mg.NnlDOGlScUt4SXNMaXNNTmp3azEtODlZUHIzbkJFQ0JGSWt2b2VNNjIyMjAwNDQyOTE
 
 settings:
   encodeUrl: true
