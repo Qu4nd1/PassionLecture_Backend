@@ -1,63 +1,18 @@
 <script setup>
-import { getRatings } from '@/services/RatingService'
-import { getUsers } from '@/services/userService'
-import { onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
-
-const ratings = ref([])
-onMounted(async () => {
-  try {
-    const response = await getRatings()
-    ratings.value = response.data
-  } catch (e) {
-    console.error('Ratings not found', e)
-    error.value = true
-  }
-  commentsFilter()
-})
-const users = ref([])
-onMounted(async () => {
-  try {
-    const response = await getUsers()
-    users.value = response.data
-  } catch (e) {
-    console.error('Users not found', e)
-    error.value = true
-  }
-})
-const comments = ref([])
-const route = useRoute()
-function commentsFilter() {
-  for (let item of ratings.value) {
-    console.log(String(item.bookId) === String(route.params.id))
-    if (String(item.bookId) === String(route.params.id)) {
-      comments.value.push(item)
-    }
-  }
-  return comments
-}
-function checkUsers(id) {
-  for (let user of users.value) {
-    if (user.id === id) {
-      return user.mail
-    }
-  }
-}
-console.log('test')
-console.log(comments)
+const props = defineProps(['ratings'])
 </script>
 <template>
   <div class="comments-header">
-    <h2>Commentaires ({{ comments.length }})</h2>
+    <h2>Commentaires ({{ ratings.length }})</h2>
     <span>★★★★★ 4.5 / 5</span>
   </div>
-  <article class="comment-item" v-for="comment in comments" :key="comment.id">
+  <article class="comment-item" v-for="rating in ratings" :key="rating.id">
     <div class="comment-top">
-      <div class="avatar">{{ checkUsers(comment.userId)?.charAt(0).toUpperCase() || '' }}</div>
-      <strong>{{ checkUsers(comment.userId) }}</strong
-      ><span class="date">{{ comment.date }}</span>
+      <div class="avatar">{{ rating.user?.fullName || '' }}</div>
+      <strong>{{ rating.user?.fullName }}</strong
+      ><span class="date">{{ rating.createdAt }}</span>
     </div>
-    <p>{{ comment.comment }}</p>
+    <p>{{ rating.comment }}</p>
   </article>
 </template>
 <style scoped>

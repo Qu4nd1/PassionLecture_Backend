@@ -10,15 +10,6 @@ const props = defineProps({
 
 const ratings = ref([])
 
-onMounted(async () => {
-  try {
-    const response = await getRatings()
-    ratings.value = response.data
-  } finally {
-    console.log('Request completed : Ratings loaded')
-  }
-})
-
 const averageByBook = computed(() => {
   const sums = {}
   for (const r of ratings.value) {

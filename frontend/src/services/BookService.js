@@ -1,65 +1,29 @@
-import axios from 'axios'
-
-const apiClient = axios.create({
-  // baseURL: 'https://my-json-server.typicode.com/GregLeBarbar/passion-lecture-json-server/',
-  baseURL: 'http://localhost:3000',
-  headers: {
-    Accept: 'application/json',
-    'Content-Type': 'application/json',
-  },
-})
-
-const mandatoryFields = [
-  'userId',
-  'title',
-  'categorie',
-  'numberOfPages',
-  'extract',
-  'summary',
-  'writerName',
-  'writerSurname',
-  'editorName',
-  'releaseYear',
-  'coverImage',
-]
+import api from './api'
 
 // Utilisation de la syntaxe "const nomFonction = (params) => { ... }"
-export const getBooks = () => {
-  return apiClient.get('/booksBackend')
+export const getBooks = (search) => {
+  return api.get('/books', { params: { search } })
 }
 export const getMyBooks = () => {
-  return apiClient.get('/booksBackend')
+  return api.get('/books')
 }
 
 export const getBook = (id) => {
-  return apiClient.get(`/booksBackend/${id}`)
+  return api.get(`/books/${id}`)
 }
 export const deleteMyBook = (id) => {
-  return apiClient.delete(`/booksBackend/${id}`)
+  return api.delete(`/books/${id}`)
 }
-
-// //fonction de validation des données des livres avant envoi
-// export const isBookDataValid = (bookData) => {
-//   return mandatoryFields.every((field) => {
-//     const value = bookData[field]
-//     if (value === undefined || value === null) {
-//       return false
-//     }
-//     if (String(value).trim() === '') {
-//       return false
-//     }
-//     return true
-//   })
-// }
 
 //fonction de update des informations du livre
 export const updateBook = (id, bookData) => {
-  // if (!isBookDataValid(bookData)) {
-  //   throw new Error('Tous les champs doivent être renseignés')
-  // }
-  return apiClient.put(`/booksBackend/${id}`, bookData)
+  return api.put(`/books/${id}`, bookData)
 }
 
 export const addBook = (book) => {
-  return apiClient.post('/booksBackend/', book)
+  return api.post('/books', book)
+}
+
+export const getLatestBooks = () => {
+  return api.get('/books/latest')
 }

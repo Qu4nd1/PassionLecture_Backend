@@ -1,6 +1,6 @@
 <script setup>
 import { getBook } from '@/services/BookService'
-import { getRatings } from '@/services/RatingService'
+import { getRatingsFromBook } from '@/services/RatingService'
 import CommentList from '@/components/CommentList.vue'
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
@@ -21,7 +21,7 @@ onMounted(async () => {
 })
 onMounted(async () => {
   try {
-    const response = await getRatings()
+    const response = await getRatingsFromBook(route.params.id)
     ratings.value = response.data
   } catch (e) {
     console.error('Ratings not found', e)
@@ -49,9 +49,9 @@ onMounted(async () => {
         </a>
       </div>
       <div>
-        <span class="genre-pill">{{ book.categorie }}</span>
+        <span class="genre-pill">{{ book.genre?.name }}</span>
         <h1 class="detail-title">{{ book.title }}</h1>
-        <p class="author">{{ book.writerName }} {{ book.writerSurname }}</p>
+        <p class="author">{{ book.author?.lastname }} {{ book.author?.firstname }}</p>
         <p class="description">
           {{ book.summary }}
         </p>
@@ -76,7 +76,7 @@ onMounted(async () => {
       </div>
     </div>
     <section>
-      <CommentList />
+      <CommentList :ratings="ratings" />
       <div class="comment-form">
         <h3>Laisser un avis</h3>
         <form>
