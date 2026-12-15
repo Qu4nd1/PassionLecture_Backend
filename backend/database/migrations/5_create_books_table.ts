@@ -34,8 +34,8 @@ export default class extends BaseSchema {
         .inTable('users')
         .onDelete('CASCADE')
 
-      // table.string('extract')      // PDF path, add later
-      // table.string('cover_image')  // cover path, add later
+      table.string('extract').nullable() // PDF path, add later
+      table.string('cover_image').nullable() // cover path, add later
 
       table.timestamp('created_at')
       table.timestamp('updated_at')

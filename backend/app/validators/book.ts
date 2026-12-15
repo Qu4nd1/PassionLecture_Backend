@@ -7,6 +7,18 @@ const editorName = () => vine.string().trim().maxLength(50)
 const releaseYear = () => vine.number().range([0, currentYear])
 const genreId = () => vine.number().exists({ table: 'genres', column: 'id' })
 const authorId = () => vine.number().exists({ table: 'authors', column: 'id' })
+const coverImage = () =>
+  vine
+    .string()
+    .trim()
+    .maxLength(255)
+    .regex(/^(https?:\/\/\S+|\/\S+\.(jpe?g|png|webp|gif))$/i)
+const extract = () =>
+  vine
+    .string()
+    .trim()
+    .maxLength(255)
+    .regex(/\.pdf$/i)
 
 export const createBookValidator = vine.create({
   title: title(),
@@ -16,6 +28,8 @@ export const createBookValidator = vine.create({
   releaseYear: releaseYear(),
   genreId: genreId(),
   authorId: authorId(),
+  coverImage: coverImage().optional(),
+  extract: extract().optional(),
 })
 
 export const updateBookValidator = vine.create({
@@ -26,4 +40,6 @@ export const updateBookValidator = vine.create({
   releaseYear: releaseYear().optional(),
   genreId: genreId().optional(),
   authorId: authorId().optional(),
+  coverImage: coverImage().optional(),
+  extract: extract().optional(),
 })

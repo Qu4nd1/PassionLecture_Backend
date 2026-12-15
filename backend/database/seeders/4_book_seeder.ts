@@ -25,6 +25,8 @@ export default class extends BaseSeeder {
         author: 'Alex Martinez',
         genre: 'Education',
         userId: 1,
+        coverImage: '/images/the_passionate_lecture.jpg',
+        extract: '/extract/passionate-lecture.pdf',
       },
       {
         title: 'Designing Inclusive Learning',
@@ -36,6 +38,8 @@ export default class extends BaseSeeder {
         author: 'Jamie Lopez',
         genre: 'Education',
         userId: 3,
+        coverImage: '/images/designing_inclusive_learning.jpg',
+        extract: '/extract/inclusive-learning.pdf',
       },
       {
         title: 'Lecture to Screen',
@@ -46,6 +50,8 @@ export default class extends BaseSeeder {
         author: 'Raj Patel',
         genre: 'Media',
         userId: 4,
+        coverImage: '/images/lecture_to_screen.jpg',
+        extract: '/extract/lecture-to-screen.pdf',
       },
       {
         title: 'Classroom Assessment Techniques',
@@ -57,6 +63,8 @@ export default class extends BaseSeeder {
         author: 'Morgan Lee',
         genre: 'Education',
         userId: 5,
+        coverImage: '/images/classroom_assessment_techniques.jpg',
+        extract: '/extract/assessment-techniques.pdf',
       },
       {
         title: "La Promesse de l'Aube",
@@ -68,6 +76,9 @@ export default class extends BaseSeeder {
         author: 'Romain Gary',
         genre: 'Roman',
         userId: 1,
+        coverImage:
+          'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=560&fit=crop&auto=format',
+        extract: '/extract/la-promesse-de-l-aube.pdf',
       },
       {
         title: "L'Étranger",
@@ -79,6 +90,8 @@ export default class extends BaseSeeder {
         author: 'Albert Camus',
         genre: 'Roman',
         userId: 2,
+        coverImage: '/images/covers/l-etranger.jpg',
+        extract: '/extract/l-etranger.pdf',
       },
       {
         title: 'Dune',
@@ -90,6 +103,8 @@ export default class extends BaseSeeder {
         author: 'Frank Herbert',
         genre: 'Science-Fiction',
         userId: 3,
+        coverImage: '/images/covers/dune.jpg',
+        extract: '/extract/dune.pdf',
       },
       {
         title: 'Fahrenheit 451',
@@ -101,6 +116,8 @@ export default class extends BaseSeeder {
         author: 'Ray Bradbury',
         genre: 'Science-Fiction',
         userId: 4,
+        coverImage: '/images/covers/fahrenheit-451.jpg',
+        extract: '/extract/fahrenheit-451.pdf',
       },
       {
         title: 'Le Meurtre de Roger Ackroyd',
@@ -112,6 +129,8 @@ export default class extends BaseSeeder {
         author: 'Agatha Christie',
         genre: 'Policier',
         userId: 5,
+        coverImage: '/images/covers/le-meurtre-de-roger-ackroyd.jpg',
+        extract: '/extract/le-meurtre-de-roger-ackroyd.pdf',
       },
       {
         title: 'Le Chien des Baskerville',
@@ -123,6 +142,8 @@ export default class extends BaseSeeder {
         author: 'Arthur Conan Doyle',
         genre: 'Policier',
         userId: 1,
+        coverImage: '/images/covers/le-chien-des-baskerville.jpg',
+        extract: '/extract/le-chien-des-baskerville.pdf',
       },
       {
         title: 'Les Fleurs du Mal',
@@ -134,6 +155,8 @@ export default class extends BaseSeeder {
         author: 'Charles Baudelaire',
         genre: 'Poésie',
         userId: 2,
+        coverImage: '/images/covers/les-fleurs-du-mal.jpg',
+        extract: '/extract/les-fleurs-du-mal.pdf',
       },
       {
         title: 'Alcools',
@@ -145,6 +168,8 @@ export default class extends BaseSeeder {
         author: 'Guillaume Apollinaire',
         genre: 'Poésie',
         userId: 3,
+        coverImage: '/images/covers/alcools.jpg',
+        extract: '/extract/alcools.pdf',
       },
       {
         title: 'One Piece, Tome 1',
@@ -156,6 +181,8 @@ export default class extends BaseSeeder {
         author: 'Eiichiro Oda',
         genre: 'Manga',
         userId: 4,
+        coverImage: '/images/covers/one-piece-tome-1.jpg',
+        extract: '/extract/one-piece-tome-1.pdf',
       },
       {
         title: 'Naruto, Tome 1',
@@ -167,6 +194,8 @@ export default class extends BaseSeeder {
         author: 'Masashi Kishimoto',
         genre: 'Manga',
         userId: 5,
+        coverImage: '/images/covers/naruto-tome-1.jpg',
+        extract: '/extract/naruto-tome-1.pdf',
       },
     ]
 

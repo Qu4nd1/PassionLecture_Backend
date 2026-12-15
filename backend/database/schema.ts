@@ -48,14 +48,18 @@ export class AuthorSchema extends BaseModel {
 }
 
 export class BookSchema extends BaseModel {
-  static $columns = ['authorId', 'createdAt', 'editorName', 'genreId', 'id', 'numberOfPages', 'releaseYear', 'summary', 'title', 'updatedAt', 'userId'] as const
+  static $columns = ['authorId', 'coverImage', 'createdAt', 'editorName', 'extract', 'genreId', 'id', 'numberOfPages', 'releaseYear', 'summary', 'title', 'updatedAt', 'userId'] as const
   $columns = BookSchema.$columns
   @column()
   declare authorId: number
+  @column()
+  declare coverImage: string | null
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
   @column()
   declare editorName: string
+  @column()
+  declare extract: string | null
   @column()
   declare genreId: number
   @column({ isPrimary: true })
