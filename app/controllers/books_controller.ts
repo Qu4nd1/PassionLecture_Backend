@@ -7,8 +7,13 @@ export default class BooksController {
   /**
    * Display a list of resource
    */
-  async index({ response }: HttpContext) {
-    const books = await Book.query().preload('author').preload('genre').orderBy('title')
+  async index({ response, request }: HttpContext) {
+    const filter = request.input('search')
+    const query = Book.query().preload('author').preload('genre').orderBy('title')
+    if (filter) {
+      query.where('title', 'LIKE', `%${filter}%`)
+    }
+    const books = await query
     return response.ok(books)
   }
 
